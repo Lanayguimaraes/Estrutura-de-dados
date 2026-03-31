@@ -1,76 +1,89 @@
-
 #include <stdio.h>
 #include <stdlib.h>
-
-#include "vetor.h"
+#include "Vetor.h"
 
 struct vetor {
-  int *dados;     // ponteiro para array de inteiros
-  int length;   // comprimento
-  int limit;  // tamanho máximo
+  int *dados;
+  int length;
+  int limite;
 };
 
-Vetor *criarVetor(int limit) {
-// criterios de aceitação
- if(limite <1 ) return NULL;
- int *dados = malloc(sizeof(int)*limite);
- if(dados == NULL) return NULL;
-
-Vetor *v == malloc(sizeof(Vetor));
-if(!v) { // -> v equivale a NULL */ 
-free (dados = NULL);
-return NULL;
-
-v->dados = dados;
-v->limite = limit
-v->length = 0; 
+Vetor *criar_vetor(int limite) {
+    // critérios de aceitação
+    if(limite < 1) return NULL;
+    Vetor *v = malloc(sizeof(Vetor));
+    if(!v) return NULL;
+    int *dados = malloc(sizeof(int)*limite);
+    if(dados == NULL) {
+        free(v);
+        return NULL;
+    }
+    // inicialização do vetor
+    v->dados = dados;
+    v->limite = limite;
+    v->length = 0;
 }
 
+void liberar_vetor(Vetor **v) {
+    if(*v == NULL) { // exceção
+        printf("Vetor inválido!\n");
+        return; 
+    }
+    free((*v)->dados);
+    free(*v);
+    *v = NULL;
 }
-
-  // Vetor *v = malloc(sizeof(Vetor));
-  // if(v == NULL) return NULL; // Erro na alocação
-  // v->dados = malloc(sizeof(int) * limit);
-  // if(v->dados == NULL) return NULL; // Erro na alocação
-  // v->length = 0;
-  // v->limit = limit;
-  // return v;  
-
-
-
-
-
-
-void liberarVetor(Vetor **v) {
-  free((*v)->dados);
-  free(*v);
-  *v = NULL;
+// como utilizar:
+// Seja v um ponteiro para Vetor (Vetor *)
+// liberar_vetor(&v);
+Vetor *liberar_vetorV2(Vetor *v) {
+    if(v == NULL) { // exceção
+        printf("Vetor inválido!\n");
+        return NULL; 
+    }
+    free(v->dados); // equivalente free((*v).dados);
+    free(v);
+    return NULL;
 }
-// como ultilizar :
-// seja v um ponteiro para Vetor (Vetor *);
-
-
- void liberarVetorV2(Vetor *v) {
-  free(*v->dados); // equivalente free ((*v).dados);
-  free(v);
-  return NULL;
-}
-// como ultilizar : 
-// seja v um ponteirop para Vetor (Vetor *)
-// v = libersr_vetorV2(v);
-
+// como utlizar:
+// Seja v um ponteiro para Vetor (Vetor *)
+// v = liberar_vetorV2(v);
 
 void listar_vetor(Vetor *v) {
-// tratamento de exceção
-if(v == NULL || v->length == 0) return;
-
-  //                    length = 0 
-  for(int i = 0; i < v->length; i++) {
-    printf("[%d]", v->dados[i]);
-  }
-  printf("\n");
+    // tratamento de exceção
+    if(v == NULL) { // exceção
+        printf("Vetor inválido!\n");
+        return; 
+    }
+    if(v->length == 0) { // exceção
+        printf("Vetor vazio!\n");
+        return; 
+    }
+    //                    length = 0
+    for(int i = 0; i < v->length; i++) {
+        printf("[%d]", v->dados[i]);
+    }
+    printf("\n");
 }
 
-void zerar(Vetor *v) {
-  v->length = 0;
+void zerar_vetor(Vetor *v) {
+    if(v == NULL) { // exceção
+        printf("Vetor inválido!\n");
+        return; 
+    }
+    v->length = 0;
+}
+
+void inserir_vetor(Vetor *v, int dado) {
+    if(v == NULL) { // exceção
+        printf("Vetor inválido!\n");
+        return; 
+    }
+    if(v->length == v->limite) { // exceção
+        printf("Vetor cheio!\n");
+        return; 
+    }
+    // insere o dado na posição length
+    v->dados[v->length] = dado;
+    v->length++;
 }
